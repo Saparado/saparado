@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Tim KKN-PPM Periode II Saparado 2027
+   Clean Minimalist Styles — Solid Blue, Yellow & Green Primary Palette
+   Brown / Red / Orange reserved for Bima Tenun motifs & map differentiation
+   ========================================================================== */
+
+:root {
+  /* Primary: Blue - Yellow - Green */
+  --ocean: #026cb8;
+  --ocean-dark: #015491;
+  --sky: #46afe6;
+  --gold: #fdc634;
+  --cream: #fdf19e;
+  --emerald: #167c56;
+  --emerald-dark: #0e5c3f;
+  --leaf: #85b543;
+
+  /* Reserved for Tenun Bima & Map Differentiation */
+  --brown: #5c2c16;
+  --maroon: #74171f;
+  --crimson: #c31c1f;
+  --orange: #f79710;
+
+  /* Clean Ivory Surface */
+  --ivory: #fbfaf4;
+}
+
+/* Smooth scrolling & base typography */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--ivory);
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ==========================================================================
+   Floating Navbar States
+   ========================================================================== */
+.site-nav {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+}
+
+.site-nav.nav-transparent {
+  background-color: rgba(8, 34, 52, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-nav.nav-solid {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px -12px rgba(2, 108, 184, 0.14);
+  border-bottom: 1px solid rgba(2, 108, 184, 0.1);
+}
+
+.site-nav.nav-transparent .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.site-nav.nav-transparent .nav-link:hover,
+.site-nav.nav-transparent .nav-link.active {
+  color: var(--gold);
+}
+
+.site-nav.nav-solid .nav-link {
+  color: #334155;
+}
+
+.site-nav.nav-solid .nav-link:hover,
+.site-nav.nav-solid .nav-link.active {
+  color: var(--ocean);
+}
+
+.site-nav.nav-transparent .nav-brand-text {
+  color: #ffffff;
+}
+
+.site-nav.nav-solid .nav-brand-text {
+  color: var(--ocean);
+}
+
+.site-nav.nav-transparent .nav-brand-sub {
+  color: var(--cream);
+}
+
+.site-nav.nav-solid .nav-brand-sub {
+  color: var(--emerald);
+}
+
+.site-nav.nav-transparent .mobile-menu-btn {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.site-nav.nav-solid .mobile-menu-btn {
+  color: var(--ocean);
+  border-color: rgba(2, 108, 184, 0.22);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--gold);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Daftar Sekarang CTA Button (Clean Solid Golden Yellow, Subtle Pulse) */
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(253, 198, 52, 0.52);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(253, 198, 52, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(253, 198, 52, 0);
+  }
+}
+
+.btn-daftar {
+  background-color: var(--gold);
+  color: #0f172a;
+  animation: ctaPulse 2.6s infinite;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-daftar:hover {
+  transform: translateY(-1px);
+  background-color: #f6b818;
+}
+
+/* ==========================================================================
+   Hero Section — Clean Full-Bleed main-page.jpg + Soft Dark-Blue Veil
+   ========================================================================== */
+.hero-section {
+  background-image: url('./main-page.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.hero-overlay {
+  background-color: rgba(7, 36, 52, 0.68);
+}
+
+/* Badge shimmer effect */
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  animation: shimmerSweep 3.6s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -120%;
+  }
+  55%, 100% {
+    left: 160%;
+  }
+}
+
+/* Hero entrance animation */
+@keyframes heroLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-reveal {
+  animation: heroLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation: heroLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.hero-reveal-delay-2 {
+  animation: heroLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero-reveal-delay-3 {
+  animation: heroLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+/* Subtle floating animation for frameless Hero logo */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+/* Scroll down indicator */
+@keyframes scrollDot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.scroll-dot {
+  animation: scrollDot 1.9s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Traditional Bima (Mbojo) Tembe Nggoli Strip — Full Authentic Palette
+   ========================================================================== */
+.tembe-nggoli-strip {
+  height: 8px;
+  width: 100%;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--ocean) 0px,
+      var(--ocean) 22px,
+      var(--gold) 22px,
+      var(--gold) 28px,
+      var(--emerald) 28px,
+      var(--emerald) 48px,
+      var(--orange) 48px,
+      var(--orange) 54px,
+      var(--crimson) 54px,
+      var(--crimson) 68px,
+      var(--cream) 68px,
+      var(--cream) 74px,
+      var(--brown) 74px,
+      var(--brown) 88px,
+      var(--sky) 88px,
+      var(--sky) 98px,
+      var(--leaf) 98px,
+      var(--leaf) 110px,
+      var(--maroon) 110px,
+      var(--maroon) 122px
+    );
+  opacity: 0.92;
+}
+
+.tembe-pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23026cb8' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z' stroke='%23167c56' stroke-opacity='0.05'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%23fdc634' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Scroll Reveal Animations
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+
+/* ==========================================================================
+   Interactive Map Section — Clean Solid Surface (NO Dashed Border)
+   2-Stage Zoom Transition: Pulau Sumbawa -> Kecamatan Parado
+   ========================================================================== */
+.parado-map-shell {
+  background-color: #ffffff;
+  border: 1px solid rgba(2, 108, 184, 0.12);
+  box-shadow: 0 20px 50px -24px rgba(2, 108, 184, 0.14);
+}
+
+/* Map Viewport & Smooth Zoom Layers */
+.map-viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+@media (min-width: 640px) {
+  .map-viewport {
+    min-height: 410px;
+  }
+}
+
+.map-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.65s ease;
+  will-change: transform, opacity;
+}
+
+#sumbawa-layer {
+  transform-origin: 76% 64%;
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.map-viewport.is-zoomed #sumbawa-layer {
+  transform: scale(4.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#parado-layer {
+  transform-origin: center center;
+  transform: scale(0.62);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-viewport.is-zoomed #parado-layer {
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Pulsing Parado Beacon on Pulau Sumbawa */
+@keyframes radarPing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.parado-beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.parado-beacon-ring-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) 0.9s infinite;
+}
+
+.sumbawa-hotspot {
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sumbawa-hotspot:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 14px rgba(2, 108, 184, 0.35));
+}
+
+/* Parado 5-Village Interactive Shapes */
+.village-shape {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease,
+    stroke 0.25s ease,
+    stroke-width 0.25s ease,
+    opacity 0.25s ease;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+}
+
+.village-shape:hover {
+  transform: scale(1.035) translateY(-3px);
+  filter: drop-shadow(0 12px 18px rgba(2, 108, 184, 0.22));
+  stroke: #ffffff;
+  stroke-width: 3.6;
+}
+
+.village-shape.is-active {
+  transform: scale(1.045) translateY(-4px);
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.25));
+  stroke: #0f172a;
+  stroke-width: 3.4;
+}
+
+.village-label {
+  pointer-events: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  fill: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.village-label-dark {
+  fill: #1f2937;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+/* Info panel transition */
+@keyframes panelFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.info-animate {
+  animation: panelFadeSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Legend item states */
+.legend-item {
+  transition: background-color 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.legend-item:hover {
+  transform: translateX(4px);
+}
+
+.legend-item.is-active {
+  background-color: rgba(253, 241, 158, 0.55);
+  border-color: rgba(2, 108, 184, 0.35);
+}
+
+/* Map mode toggle pill */
+.map-mode-btn {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.map-mode-btn.is-active {
+  background-color: var(--ocean);
+  color: #ffffff;
+}
+
+/* Gallery Camera Icon Subtle Pulse */
+@keyframes cameraPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(253, 198, 52, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px rgba(253, 198, 52, 0);
+  }
+}
+
+.camera-pulse {
+  animation: cameraPulse 2.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Back to Top Floating Button
+   ========================================================================== */
+.back-to-top {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
