@@ -159,7 +159,7 @@
     <!-- ====================================================================
          SECTION 1: HOME / MAIN PAGE (CLEAN, MINIM FRAME, LOGO TANPA BACKGROUND)
          ==================================================================== -->
-    <section id="home" class="hero-section relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 pb-20 sm:px-6 lg:px-8">
+    <section id="home" class="hero-section relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-4 pt-20 pb-14 sm:px-6 sm:pt-22 sm:pb-16 lg:px-8">
       <!-- Clean Dark-Blue Overlay -->
       <div class="hero-overlay absolute inset-0 z-0"></div>
 
@@ -205,43 +205,45 @@
             width="1000"
             height="954"
             fetchpriority="high"
-            class="animate-float h-56 w-56 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:h-64 sm:w-64 md:h-72 md:w-72 lg:h-80 lg:w-80"
+            class="animate-float h-36 w-36 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56"
           />
 
-          <h1 class="mt-2 sm:mt-3">
+          <h1 class="mt-2">
             <img
               src="./middle-title.png"
               alt="Saparado"
               width="1400"
               height="445"
               fetchpriority="high"
-              class="hero-wordmark-img mx-auto h-20 w-auto max-w-[82vw] object-contain sm:h-24 md:h-28 lg:h-32"
+              class="hero-wordmark-img mx-auto h-16 w-auto max-w-[80vw] object-contain sm:h-20 md:h-24"
             />
           </h1>
 
-          <p class="mt-2.5 text-xs font-bold uppercase tracking-[0.22em] text-softCream sm:text-sm">
+          <p class="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-softCream sm:text-sm">
             Tim KKN-PPM UGM Periode II Saparado 2027
           </p>
         </div>
 
         <!-- Sub-judul Lokasi Pengabdian -->
-        <p class="hero-reveal-delay-2 mt-6 max-w-xl text-base font-medium leading-relaxed text-white sm:text-lg drop-shadow-[0_2px_8px_rgba(7,36,52,0.55)]">
+        <p class="hero-reveal-delay-2 mt-4 max-w-xl text-sm font-medium leading-relaxed text-white sm:mt-5 sm:text-lg drop-shadow-[0_2px_8px_rgba(7,36,52,0.55)]">
           Menuju Pengabdian di <span class="font-semibold text-softCream">Kecamatan Parado, Kabupaten Bima, Nusa Tenggara Barat</span>
         </p>
 
         <!-- Clean Solid Action Buttons -->
-        <div class="hero-reveal-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div class="hero-reveal-delay-3 mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-3.5">
           <a
             href="#about"
-            class="inline-flex items-center gap-2 rounded-full bg-emeraldMain px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-emeraldDark"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emeraldMain px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-emeraldDark sm:px-6 sm:py-3"
           >
             <span>Kenali Saparado</span>
           </a>
           <a
-            href="#lokasi"
-            class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-goldenYellow hover:bg-goldenYellow hover:text-slate-900"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfemTr8FLo17XkZr7P0myOteKhlKL1c74uV55EiJWT51acSPg/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-goldenYellow px-5 py-2.5 text-sm font-bold text-slate-900 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f6b818] sm:px-6 sm:py-3"
           >
-            <span>Jelajahi Peta</span>
+            <span>Gabung Bersama Kami</span>
           </a>
         </div>
       </div>
@@ -250,7 +252,7 @@
       <a
         href="#about"
         aria-label="Gulir ke bagian Tentang"
-        class="group absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-white/75 transition-colors hover:text-goldenYellow"
+        class="group absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-white/75 transition-colors hover:text-goldenYellow sm:bottom-5"
       >
         <span class="flex h-9 w-5 justify-center rounded-full border-2 border-white/50 p-1 group-hover:border-goldenYellow">
           <span class="scroll-dot h-2 w-1 rounded-full bg-goldenYellow"></span>
